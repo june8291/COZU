@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in - COZU</title>
+<link rel="stylesheet" href="css/styles.css?v=20261207-3">
+<script src="js/site-nav.js?v=20261207-3" defer></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="nav-wrap">
+			<a class="brand" href="index.html"><span class="brand-mark">C</span>
+				COZU Footwear</a>
+			<nav data-auth-nav aria-label="Main navigation">
+				<a href="login.html" class="active" aria-current="page">Login</a>
+				<a href="index.html">Home</a><a href="about.html">About</a><a
+					href="product.html">Products &amp; Capabilities</a><a
+					href="contact.html">Contact</a>
+			</nav>
+		</div>
+	</header>
+	<main class="auth-container login-main">
+		<section class="auth-card">
+			<span class="eyebrow">WELCOME BACK</span>
+			<h1>Log in</h1>
+			<p>Sign in to your COZU account.</p>
+
+		<!-- Shown when LoginServlet redirects with ?error=1 -->
+		<p class="error" id="error" role="alert" hidden="hidden">Incorrect username
+			or password. Try again.</p>
+		<p class="notice" id="passwordChanged" role="status" hidden="hidden">Your password was changed. Sign in with your new password.</p>
+
+		<!-- action="login" must match @WebServlet("/login") -->
+		<form action="login" method="post">
+			<label for="email">Email or username</label> <input type="text"
+				id="email" name="email" autocomplete="username" required
+				autofocus> <label for="password">Password</label> <input
+				type="password" id="password" name="password"
+				autocomplete="current-password" required>
+
+				<div class="row login-show-password">
+					<input type="checkbox" id="show"> <label for="show">Show password</label>
+				</div>
+
+			<button type="submit">Log in</button>
+		</form>
+			<p class="footer"><a href="forgot-password.html">Forgot password?</a></p>
+
+			<p class="footer">No account yet? <a href="register.html">Create one</a></p>
+			<!-- <p class="footer"><a href="index.html">Back to Home</a></p> -->
+		</section>
+	</main>
+	<footer>
+		<div class="footer-inner"><span>© 2026 COZU Footwear</span><span>Made with Java</span></div>
+	</footer>
+
+	<script>
+		// Show/hide password
+		document
+				.getElementById("show")
+				.addEventListener(
+						"change",
+						function() {
+							document.getElementById("password").type = this.checked ? "text"
+									: "password";
+						});
+		// Show error message if the servlet redirected back with ?error=1
+		if (new URLSearchParams(location.search).get("error")) {
+			document.getElementById("error").hidden = false;
+		}
+		if (new URLSearchParams(location.search).get("passwordChanged")) {
+			document.getElementById("passwordChanged").hidden = false;
+		}
+	</script>
+</body>
+</html>

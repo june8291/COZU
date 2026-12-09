@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | COZU Footwear</title>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/site-nav.js?v=20261207-2" defer></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="nav-wrap">
+			<a class="brand" href="index.html"><span class="brand-mark">C</span>
+				COZU Footwear</a>
+			<nav data-auth-nav aria-label="Main navigation">
+				<a href="login.html">Login</a>
+				<a href="index.html">Home</a><a href="about.html">About</a><a
+					href="product.html">Products &amp; Capabilities</a><a class="active"
+					href="contact.html">Contact</a>
+			</nav>
+		</div>
+	</header>
+	<main>
+		<section class="page-heading">
+			<span class="eyebrow">SAY HELLO</span>
+			<h1>Contact</h1>
+			<p>Have a question or an idea? Send us a message.</p>
+		</section>
+		<section class="contact-layout">
+			<div class="contact-info">
+				<span class="eyebrow">WE'RE ALL EARS</span>
+				<h2>Let's start a conversation.</h2>
+				<p>Thank You for visiting our website. For any enquiries, please
+					leave your message here.</p>
+				<div class="contact-detail">
+					<span class="detail-icon">✉</span>
+					<div>
+						<strong>Email</strong>
+						<p>hello@example.com</p>
+					</div>
+				</div>
+				<div class="contact-detail">
+					<span class="detail-icon">⌖</span>
+					<div>
+						<strong>Office</strong>
+						<p>Your city, your country</p>
+					</div>
+				</div>
+				<div class="contact-detail">
+					<span class="detail-icon">☏</span>
+					<div>
+						<strong>Telephone</strong>
+						<p>XXX-XXXXXXXXXX</p>
+					</div>
+				</div>
+				<div class="contact-detail">
+					<span class="detail-icon">🖷</span>
+					<div>
+						<strong>Fax</strong>
+						<p>XXX-XXXXXXXXXX</p>
+					</div>
+				</div>
+			</div>
+			<form class="contact-form" action="contact" method="post">
+				<p id="form-status" role="status" aria-live="polite"></p>
+				<label for="name">Your name</label><input id="name" name="name"
+					type="text" placeholder="e.g. Alex Tan" required maxlength="100">
+				<label for="compName">Company name</label><input id="compName"
+					name="compName" type="text" placeholder="e.g. Google LLC" required
+					maxlength="150"> <label for="email">Email address</label><input
+					id="email" name="email" type="email" placeholder="alex@example.com"
+					required maxlength="150"> <label for="contact">Contact
+					No.</label><input id="contact" name="contact" type="text"
+					placeholder="XXX-XXXXXXX" required maxlength="150"> <label
+					for="mobile">Handphone No.</label><input id="mobile" name="mobile"
+					type="text" placeholder="XXX-XXXXXXX" required maxlength="150">
+				<label for="message">Message</label>
+				<textarea id="message" name="message" rows="5"
+					placeholder="Tell us a little about your enquiry..." required
+					maxlength="5000"></textarea>
+				<button class="button" type="submit">
+					Send message <span>→</span>
+				</button>
+			</form>
+		</section>
+	</main>
+	<footer>
+		<div class="footer-inner">
+			<span>© 2026 SimpleSite</span><span>Made with Java</span><!-- <a href="contact-settings">Contact settings</a> -->
+		</div>
+	</footer>
+	<script>
+		const statuses = {
+			saved: "Your message has been received. Our team will follow up with you.",
+			failed: "We could not save your message. Please try again later.",
+			invalid: "Please complete all fields with valid information."
+		};
+		const status = new URLSearchParams(location.search).get("status");
+		if (statuses[status]) document.getElementById("form-status").textContent = statuses[status];
+	</script>
+	<script src="js/contact-inquiry.js?v=20261207-2" defer></script>
+</body>
+</html>

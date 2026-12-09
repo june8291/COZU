@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products &amp; Capabilities | COZU Footwear</title>
+<link rel="stylesheet" href="css/styles.css?v=20261208-1">
+<script src="js/site-nav.js?v=20261207-2" defer></script>
+<script src="js/product.js?v=20261208-1" defer></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="nav-wrap">
+			<a class="brand" href="index.html"><span class="brand-mark">C</span> COZU Footwear</a>
+			<nav data-auth-nav aria-label="Main navigation">
+				<a href="login.html">Login</a>
+				<a href="index.html">Home</a><a href="about.html">About</a>
+				<a class="active" href="product.html">Products &amp; Capabilities</a><a href="contact.html">Contact</a>
+			</nav>
+		</div>
+	</header>
+	<main class="catalogue-page">
+		<section class="page-heading">
+			<span class="eyebrow">COZU FOOTWEAR</span>
+			<h1>Products &amp; Capabilities</h1>
+			<p>Explore our footwear by audience and style.</p>
+		</section>
+		<p id="catalogue-status" class="catalogue-status" role="status" aria-live="polite" hidden></p>
+		<div id="catalogue-error" class="catalogue-error" role="alert" hidden></div>
+		<div class="product-workspace">
+			<section class="product-display-column" aria-label="Product catalogue">
+				<aside class="product-filters" aria-label="Filter products">
+					<span class="eyebrow">BROWSE BY</span>
+					<h2>Product category</h2>
+					<div class="product-filter-group">
+						<label for="category-filter">First level category</label>
+						<select id="category-filter">
+							<option value="">All categories</option>
+						</select>
+					</div>
+					<div class="product-filter-group">
+						<label for="style-filter">Second level style</label>
+						<select id="style-filter" disabled>
+							<option value="">All styles</option>
+						</select>
+					</div>
+					<button id="clear-product-filters" class="text-button" type="button">Clear filters</button>
+				</aside>
+				<section class="product-results" aria-label="Published products">
+					<p id="product-result-summary" class="product-result-summary" aria-live="polite"></p>
+					<div id="public-catalogue"></div>
+				</section>
+			</section>
+		</div>
+	</main>
+	<footer><div class="footer-inner"><span>© 2026 COZU Footwear</span><span>Made with Java</span></div></footer>
+</body>
+</html>

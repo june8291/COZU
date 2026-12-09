@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrator | COZU Footwear</title>
+<link rel="stylesheet" href="css/styles.css?v=20261208-1">
+<script src="js/site-nav.js?v=20261207-2" defer></script>
+<script src="js/product.js?v=20261208-1" defer></script>
+<script src="js/admin-users.js?v=20261207-8" defer></script>
+<script src="js/admin-messages.js?v=20261207-4" defer></script>
+<script src="js/admin-filter-levels.js?v=20261207-1" defer></script>
+</head>
+<body>
+	<header class="site-header">
+		<div class="nav-wrap">
+			<a class="brand" href="index.html"><span class="brand-mark">C</span> COZU Footwear</a>
+			<nav data-auth-nav aria-label="Main navigation">
+				<a href="login.html">Login</a>
+				<a href="index.html">Home</a><a href="about.html">About</a>
+				<a href="product.html">Products &amp; Capabilities</a><a href="contact.html">Contact</a>
+				<a class="active" href="administrator.html">Administrator</a>
+			</nav>
+		</div>
+	</header>
+	<main class="catalogue-page">
+		<section class="page-heading">
+			<span class="eyebrow">COZU FOOTWEAR</span>
+			<h1>Administrator</h1>
+			<p>Manage products, users, category-specific styles, public messages, and the contact email recipient.</p>
+		</section>
+		<p id="catalogue-status" class="catalogue-status" role="status" aria-live="polite" hidden></p>
+		<div id="catalogue-error" class="catalogue-error" role="alert" hidden></div>
+		<aside id="product-management" class="product-management">
+			<div class="management-heading">
+				<div><span class="eyebrow">ADMIN TOOLS</span><h2>Manage products</h2>
+				<p>Maintain product listings and homepage features.</p></div>
+			</div>
+			<div class="admin-tabs" role="tablist" aria-label="Administrator sections">
+				<button id="products-tab-button" class="admin-tab active" type="button" role="tab" aria-selected="true">Manage products</button>
+				<button id="users-tab-button" class="admin-tab" type="button" role="tab" aria-selected="false">Manage users</button>
+				<button id="messages-tab-button" class="admin-tab" type="button" role="tab" aria-selected="false">Manage messages</button>
+				<button id="email-tab-button" class="admin-tab" type="button" role="tab" aria-selected="false">Manage email</button>
+				<button id="filters-tab-button" class="admin-tab" type="button" role="tab" aria-selected="false">Manage product filters</button>
+			</div>
+			<section id="admin-products-panel" role="tabpanel" aria-labelledby="products-tab-button">
+				<button id="add-product-button" class="button add-product-button" type="button">Add product</button>
+				<div class="managed-products">
+					<h3>Product listings</h3>
+					<form id="bulk-publish-form" class="bulk-publish-form" method="post" action="products">
+						<input type="hidden" name="action" value="publish-selected">
+						<input type="hidden" name="csrfToken" value="">
+						<label class="select-all-label"><input id="select-all-products" type="checkbox"> Select all to publish</label>
+						<button class="button" type="submit">Publish selected</button>
+					</form>
+					<form id="bulk-hide-form" class="bulk-publish-form" method="post" action="products">
+						<input type="hidden" name="action" value="hide-selected">
+						<input type="hidden" name="csrfToken" value="">
+						<label class="select-all-label"><input id="select-all-hide" type="checkbox"> Select all published to hide</label>
+						<button class="button secondary-button" type="submit">Hide selected</button>
+					</form>
+					<form id="bulk-featured-form" class="bulk-publish-form" method="post" action="products">
+						<input type="hidden" name="action" value="update-featured-selected">
+						<input type="hidden" name="csrfToken" value="">
+						<label class="select-all-label"><input id="select-all-featured" type="checkbox"> Select all for the home page</label>
+						<button class="button" type="submit">Update home page features</button>
+					</form>
+					<div id="managed-product-list"></div>
+				</div>
+			</section>
+			<section id="admin-users-panel" role="tabpanel" aria-labelledby="users-tab-button" hidden>
+				<h3>All user accounts</h3>
+				<p class="admin-users-note">Administrator account is protected and cannot be deleted.</p>
+				<p id="users-status" class="catalogue-status" role="status" aria-live="polite" hidden></p>
+				<div id="admin-users-list" class="admin-users-list"></div>
+			</section>
+			<section id="admin-messages-panel" role="tabpanel" aria-labelledby="messages-tab-button" hidden>
+				<h3>Public contact messages</h3>
+				<p>Messages are ordered newest first, then by company and customer name.</p>
+				<p id="messages-status" class="catalogue-status" role="status" aria-live="polite" hidden></p>
+				<div id="admin-messages-list" class="admin-messages-list"></div>
+				<div class="admin-message-actions">
+					<button id="save-message-statuses" class="button secondary-button" type="button">Save processed status</button>
+					<button id="send-selected-messages" class="button" type="button">Email selected messages</button>
+				</div>
+			</section>
+			<section id="admin-email-panel" role="tabpanel" aria-labelledby="email-tab-button" hidden>
+				<h3>Contact notification recipient</h3>
+				<p>This address is stored in <code>app_settings.setting_value</code> and receives messages selected in Manage messages.</p>
+				<p id="email-settings-status" class="catalogue-status" role="status" aria-live="polite" hidden></p>
+				<form id="notification-email-form" class="notification-email-form">
+					<label for="notification-email">Recipient email address</label>
+					<input id="notification-email" name="recipientEmail" type="email" maxlength="254" autocomplete="email" required>
+					<button class="button" type="submit">Save email address</button>
+				</form>
+			</section>
+			<section id="admin-filters-panel" role="tabpanel" aria-labelledby="filters-tab-button" hidden>
+				<h3>Product categories and styles</h3>
+				<p>Styles are configured separately for each category. Filter names can be changed; categories or styles used by existing products cannot be deleted.</p>
+				<p id="filter-levels-status" class="catalogue-status" role="status" aria-live="polite" hidden></p>
+				<div class="admin-filter-columns">
+					<section class="admin-filter-section">
+						<h4>First level: categories</h4>
+						<form id="add-category-form" class="admin-filter-add-form">
+							<label for="new-category-name">Add category</label>
+							<input id="new-category-name" name="name" maxlength="100" required placeholder="e.g. Unisex">
+							<button class="button" type="submit">Add category</button>
+						</form>
+						<div id="admin-filter-categories" class="admin-filter-list"></div>
+					</section>
+					<section class="admin-filter-section">
+						<h4>Second level: styles by category</h4>
+						<form id="add-style-form" class="admin-filter-add-form">
+							<label for="style-category-select">Category</label>
+							<select id="style-category-select" name="categoryKey" required></select>
+							<label for="new-style-name">Add style</label>
+							<input id="new-style-name" name="name" maxlength="100" required placeholder="e.g. Slip-ons">
+							<button class="button" type="submit">Add style</button>
+						</form>
+						<div id="admin-filter-styles" class="admin-filter-list"></div>
+					</section>
+				</div>
+			</section>
+		</aside>
+	</main>
+	<dialog id="product-dialog" class="product-dialog" aria-labelledby="product-form-title">
+		<div class="product-dialog-heading">
+			<h2 id="product-form-title">Add a product</h2>
+			<button id="close-product-dialog" class="dialog-close" type="button" aria-label="Close">×</button>
+		</div>
+		<form id="product-form" class="product-form" method="post" action="products" enctype="multipart/form-data">
+			<input type="hidden" name="action" value="create">
+			<input type="hidden" name="id" value="">
+			<input type="hidden" name="csrfToken" value="">
+			<label for="product-name">Product name</label>
+			<input id="product-name" name="name" maxlength="150" required>
+			<div class="form-pair">
+				<div><label for="product-category">First level category</label>
+				<select id="product-category" name="category" required>
+					<option value="">Select category</option>
+				</select></div>
+				<div><label for="product-style">Second level style</label>
+				<select id="product-style" name="style" required>
+					<option value="">Select style</option>
+				</select></div>
+			</div>
+			<label for="product-function">Footwear function</label>
+			<textarea id="product-function" name="footwearFunction" rows="3" maxlength="4000" required></textarea>
+			<label for="product-materials">Materials</label>
+			<textarea id="product-materials" name="materials" rows="3" maxlength="2000" required></textarea>
+			<label for="product-care">Care instructions</label>
+			<textarea id="product-care" name="careInstructions" rows="3" maxlength="3000" required></textarea>
+			<label for="product-country">Country of origin</label>
+			<input id="product-country" name="countryOrigin" maxlength="100" required>
+			<label for="product-manufacturer">Manufactured and marketed by</label>
+			<input id="product-manufacturer" name="manufacturedAndMarketedBy" maxlength="200" required>
+			<label for="product-technology">Technology</label>
+			<textarea id="product-technology" name="technology" rows="3" maxlength="4000" required></textarea>
+			<label for="product-insole">Insole</label>
+			<textarea id="product-insole" name="insole" rows="3" maxlength="2000" required></textarea>
+			<label for="product-pictures">Product pictures (up to 7)</label>
+			<input id="product-pictures" name="pictures" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+			<small>Optional. JPEG, PNG, or WebP; maximum 5 MB each. Selecting pictures while editing replaces the current set.</small>
+			<div id="product-image-preview" class="product-image-preview" aria-live="polite" hidden></div>
+			<label for="product-moq">Minimum order quantity</label>
+			<input id="product-moq" name="minimumOrderQuantity" type="number" min="1" step="1" required>
+			<label for="product-sampling">Sampling lead time</label>
+			<input id="product-sampling" name="samplingLeadTime" maxlength="100" placeholder="e.g. 14 days" required>
+			<label for="product-bulk">Bulk production lead time</label>
+			<input id="product-bulk" name="bulkProductionLeadTime" maxlength="100" placeholder="e.g. 45 days" required>
+			<label for="product-capacity">Monthly capacity (pairs)</label>
+			<input id="product-capacity" name="monthlyCapacity" type="number" min="0" step="1" required>
+			<div class="product-form-actions"><button class="button" type="submit">Save product</button>
+			<button class="text-button" id="cancel-edit" type="button">Cancel</button></div>
+		</form>
+	</dialog>
+	<footer><div class="footer-inner"><span>© 2026 COZU Footwear</span><span>Made with Java</span></div></footer>
+</body>
+</html>
